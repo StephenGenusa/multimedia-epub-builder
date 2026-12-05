@@ -1,0 +1,60 @@
+# Colour sets. A palette is either derived from a seed colour (seed + harmony) or lists
+# its colours per mode. A mode that is not listed is derived from the seed.
+# Page roles: bg, surface, fg, muted, border, accent, accent2 (on_accent is computed).
+# "cover" overrides the colours used on the generated cover; "by_type" overrides per book type.
+
+classic:
+  label: Classic (blue on white, or blue on near-black)
+  seed: "#2563eb"
+  light:
+    bg: "#ffffff"
+    surface: "#f4f6fa"
+    fg: "#12151c"
+    muted: "#5b6472"
+    border: "#e2e6ee"
+    accent: "#2563eb"
+    accent2: "#0e7490"
+    cover: {bg0: "#f8fafc", bg1: "#e2e8f0", glow1: "#3b82f6", glow2: "#06b6d4", glow3: "#6366f1",
+            fg: "#0f172a", muted: "#475569", accent: "#2563eb", accent2: "#0891b2",
+            card_fill: "#ffffff", line: "#0f172a", line_op: "0.12", emblem_fill: "#0f172a"}
+  dark:
+    bg: "#0d0f14"
+    surface: "#161a23"
+    fg: "#f2f4f8"
+    muted: "#9aa3b2"
+    border: "#242a38"
+    accent: "#5b8cff"
+    accent2: "#fbbf24"
+    cover: {bg0: "#07090e", bg1: "#111827", glow1: "#3b82f6", glow2: "#f59e0b", glow3: "#6366f1",
+            fg: "#f8fafc", muted: "#b6c2d2", accent: "#60a5fa", accent2: "#fbbf24",
+            card_fill: "#0f172a", line: "#ffffff", line_op: "0.14", emblem_fill: "#f8fafc"}
+  by_type:
+    audio: {dark: {cover: {glow1: "#10b981", glow2: "#3b82f6", accent: "#34d399", accent2: "#60a5fa"}}}
+    image: {dark: {cover: {glow1: "#ec4899", glow2: "#f59e0b", accent: "#f472b6", accent2: "#fbbf24"}}}
+    text: {dark: {cover: {glow1: "#8b5cf6", glow2: "#f59e0b", accent: "#a78bfa", accent2: "#fbbf24"}}}
+
+editorial:
+  label: Editorial (warm paper, rust accents)
+  seed: "#b45309"
+  harmony: analogous
+  options: {fixed_stage_height: 540}  # this scheme has always used a shorter fixed-layout stage
+  light:
+    bg: "#faf9f6"
+    surface: "#ffffff"
+    fg: "#18181b"
+    muted: "#52525b"
+    border: "#e4e4e7"
+    accent: "#2563eb"
+    accent2: "#9a3412"
+    cover: {bg0: "#f6f3ec", bg1: "#e8e0d2", glow1: "#c2410c", glow2: "#b45309", glow3: "#78350f",
+            fg: "#1c1917", muted: "#57534e", accent: "#b45309", accent2: "#9a3412",
+            card_fill: "#faf8f4", line: "#1c1917", line_op: "0.14", emblem_fill: "#1c1917"}
+
+ocean: {label: Ocean (blue with violet), seed: "#2563eb", harmony: analogous}
+ember: {label: Ember (red-orange with gold), seed: "#d9480f", harmony: analogous}
+forest: {label: Forest (green with teal), seed: "#2f7d4f", harmony: analogous}
+plum: {label: Plum (violet with magenta), seed: "#8b3fa8", harmony: analogous}
+rose: {label: Rose (crimson with split-complement green-blue), seed: "#d6336c", harmony: split}
+gold: {label: Gold (amber with complementary blue), seed: "#b8860b", harmony: complementary}
+teal: {label: Teal (teal with triadic warm accent), seed: "#0f8b8d", harmony: triadic}
+slate: {label: Slate (neutral blue-grey, single hue), seed: "#64748b", harmony: mono}

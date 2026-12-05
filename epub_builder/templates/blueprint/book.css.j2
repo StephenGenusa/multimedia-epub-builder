@@ -1,0 +1,16 @@
+{% include "_base/" ~ layout ~ ".css.j2" %}
+/* Blueprint: monospaced headings and labels, dashed rules, square corners */
+html, body { font-family: {{ font.body }}; }
+.cover-title, .section-title, .toc-heading, .media-title, .doc-page h1, .doc-page h2, .doc-page h3, .doc-page h4 { font-family: {{ font.display }}; font-weight: 700; letter-spacing: -0.01em; }
+.section-kicker, .media-section-kicker, .toc-section-heading, .toc-index, .media-counter, .media-specs, .toc-card-meta, .toc-list-meta, .toc-meta, .cover-count, .section-count, .page-nav td { font-family: {{ font.mono }}; font-weight: 500; }
+.doc-page h1, .toc-heading { border-bottom: 1px dashed {{ c.accent }}; }
+.doc-page h2 { color: {{ c.accent }}; }
+.toc-index, .media-counter, .section-kicker, .media-section-kicker { color: {{ c.accent }}; }
+.toc-grid-cell { border: 1px dashed {{ c.border }}; border-radius: 0; }
+.toc-card-thumb, .toc-list-thumb, .toc-placeholder, .toc-placeholder-sm, .audio-card, .audio-art, .media-fallback, .doc-page pre { border-radius: 0; }
+.audio-card { border: 1px dashed {{ c.accent }}; }
+.doc-page pre { border: 1px dashed {{ c.border }}; }
+.doc-page code { color: {{ c.accent2 }}; }
+.doc-page hr { border-top: 1px dashed {{ c.border }}; }
+.doc-page blockquote { border-left: 2px dashed {{ c.accent }}; }
+.page-nav { border-top: 1px dashed {{ c.border }}; }

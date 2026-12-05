@@ -1,0 +1,17 @@
+{% include "_base/" ~ layout ~ ".css.j2" %}
+/* Swiss: heavy flush-left headings under a thick rule; flat blocks, square corners */
+html, body { font-family: {{ font.body }}; }
+.cover-title, .section-title, .toc-heading, .media-title, .doc-page h1, .doc-page h2, .doc-page h3, .doc-page h4 { font-family: {{ font.display }}; font-weight: 800; letter-spacing: -0.02em; }
+.doc-page h1, .toc-heading { border-bottom: none; border-top: 6px solid {{ c.fg }}; padding-top: 10px; padding-bottom: 0; }
+.cover-page, .section-divider { text-align: left; }
+.section-title { border-top: 10px solid {{ c.accent }}; padding-top: 12px; }
+.section-kicker, .media-section-kicker, .toc-section-heading { color: {{ c.accent }}; font-weight: 700; letter-spacing: 0.06em; }
+.toc-grid-cell { border: none; border-top: 3px solid {{ c.fg }}; border-radius: 0; background-color: {{ c.bg }}; padding: 8px 0 0 0; }
+.toc-card-thumb, .toc-list-thumb, .toc-placeholder, .toc-placeholder-sm, .audio-card, .audio-art, .media-fallback, .doc-page pre { border-radius: 0; }
+.audio-card { border: none; border-top: 6px solid {{ c.accent }}; }
+.toc-index, .media-counter { color: {{ c.accent }}; font-weight: 800; }
+.toc-card-title, .toc-list-title { font-weight: 700; }
+.doc-page a { text-decoration: underline; }
+.doc-page blockquote { border-left: 6px solid {{ c.accent }}; color: {{ c.fg }}; font-weight: 700; }
+.page-nav { border-top: 3px solid {{ c.fg }}; }
+.page-nav a { color: {{ c.fg }}; font-weight: 700; }

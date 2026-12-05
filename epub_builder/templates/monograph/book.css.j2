@@ -1,0 +1,19 @@
+{% include "_base/" ~ layout ~ ".css.j2" %}
+/* Monograph: a serif book page. Headings are centred; running text is justified and indented. */
+html, body { font-family: {{ font.body }}; }
+.cover-title, .section-title, .toc-heading, .media-title, .doc-page h1, .doc-page h2, .doc-page h3, .doc-page h4 { font-family: {{ font.display }}; font-weight: 600; }
+.doc-page h1, .toc-heading, .doc-page h2 { text-align: center; }
+.doc-page h1 { border-bottom: 1px solid {{ c.border }}; letter-spacing: 0.01em; }
+.toc-heading { border-bottom: 1px solid {{ c.border }}; font-variant: small-caps; letter-spacing: 0.08em; }
+.section-kicker, .media-section-kicker, .toc-section-heading, .cover-author { font-variant: small-caps; text-transform: none; letter-spacing: 0.1em; }
+.text-chapter p { margin: 0; text-indent: 1.4em; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.text-chapter h1 + p, .text-chapter h2 + p, .text-chapter h3 + p, .text-chapter hr + p, .text-chapter blockquote p, .text-chapter p.media-specs, .text-chapter p.media-section-kicker { text-indent: 0; }
+.text-chapter p.media-specs { text-align: center; font-style: italic; }
+.doc-page blockquote { border-left: 1px solid {{ c.accent2 }}; font-style: italic; color: {{ c.fg }}; }
+.doc-page a { color: {{ c.accent2 }}; text-decoration: underline; }
+.page-nav a { color: {{ c.accent2 }}; font-style: italic; text-decoration: none; }
+.toc-grid-cell, .toc-card-thumb, .toc-list-thumb, .toc-placeholder, .toc-placeholder-sm, .audio-card, .audio-art, .media-fallback, .doc-page pre { border-radius: 1px; }
+.toc-index, .media-counter { font-style: italic; }
+{% if layout == "reflowable" %}
+.doc-page p, .doc-page li { font-size: 1.08em; line-height: 1.6; }
+{% endif %}

@@ -1,0 +1,9 @@
+label: Classic
+description: The original look. Clean system fonts in the book; a framed cover with artwork for each book type.
+default_palette: classic
+default_mode: dark
+fonts:
+  cover: {family: Lato, weight: 700}
+  display: {generic: sans-serif}
+  body: {generic: sans-serif}
+  mono: {generic: monospace}

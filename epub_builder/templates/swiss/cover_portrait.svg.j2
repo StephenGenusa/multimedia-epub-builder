@@ -1,0 +1,31 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set f = template.fonts.cover.family %}{% set on = on_color(k.accent) %}
+{% set size, lines = fit_text(title, f, 800, (136, 112, 92, 76, 62), 1060, 4, -0.022) %}
+{% set line_h = (size * 1.02) | int %}
+{% set last = 740 + (size * 0.95) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, f, 400, 32, 1040, 2) if subtitle else [] %}
+{# Keep the photo dark under white lettering, light under black. #}
+{% set duo_dark, duo_light = (0.78, 0.2) if on == "#ffffff" else (0.3, 0.82) %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+    <defs>{{ duotone("duo", mix(k.accent, "#000000", duo_dark), mix(k.accent, "#ffffff", duo_light)) }}</defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="{{ k.bg0 }}" />
+  <rect x="0" y="0" width="1200" height="620" fill="{{ k.accent }}" />
+{% if photos %}
+  <image x="0" y="0" width="1200" height="620" preserveAspectRatio="xMidYMid slice" filter="url(#duo)" xlink:href="{{ photos[0] }}" />
+{% else %}
+  <g transform="translate(900, 300) scale(1.55)">{{ emblem(book_type, on, on, k.accent, 5) }}</g>
+{% endif %}
+  <text x="62" y="330" font-family="{{ f }}" font-size="300" font-weight="800" letter-spacing="-12" fill="{{ on }}">{{ "%02d" | format(count) }}</text>
+  <text x="74" y="420" font-family="{{ f }}" font-size="28" font-weight="700" letter-spacing="2" fill="{{ on }}">{{ kicker }}</text>
+  <rect x="70" y="696" width="1060" height="10" fill="{{ k.fg }}" />
+{% for line in lines %}
+  <text x="66" y="{{ 740 + (size * 0.95) | int + loop.index0 * line_h }}" font-family="{{ f }}" font-size="{{ size }}" font-weight="800" letter-spacing="{{ size * -0.022 }}" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="70" y="{{ last + 64 + loop.index0 * 42 }}" font-family="{{ f }}" font-size="32" font-weight="400" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+  <rect x="70" y="1462" width="1060" height="2" fill="{{ k.fg }}" />
+  <text x="70" y="1512" font-family="{{ f }}" font-size="24" font-weight="700" fill="{{ k.fg }}">{{ wrap_text(author or "Curated Edition", f, 700, 24, 600, 1)[0] }}</text>
+  <text x="1130" y="1512" text-anchor="end" font-family="{{ f }}" font-size="24" font-weight="400" fill="{{ k.muted }}">{{ meta_right | title }}</text>
+</svg>

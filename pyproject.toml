@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epub-builder"
+dynamic = ["version"]
+description = "Offline CLI and library that packages video, audio, image and text folders into EPUB 3 ebooks."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Stephen Genusa" }]
+dependencies = [
+    "PyYAML>=6.0",
+    "markdown-it-py[linkify]>=3.0",
+    "epubcheck>=5.1",  # bundles the EPUBCheck jar used by --epubcheck (needs Java)
+    "jinja2>=3.1.6",
+    "fonttools>=4.65.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+build-epub = "epub_builder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/StephenGenusa/multimedia-epub-builder"
+Repository = "https://github.com/StephenGenusa/multimedia-epub-builder"
+Issues = "https://github.com/StephenGenusa/multimedia-epub-builder/issues"
+
+[tool.setuptools]
+packages = ["epub_builder"]
+py-modules = ["build_epub"]
+
+[tool.setuptools.dynamic]
+version = { attr = "epub_builder.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+epub_builder = ["palettes.yaml", "fonts/*", "templates/**/*"]

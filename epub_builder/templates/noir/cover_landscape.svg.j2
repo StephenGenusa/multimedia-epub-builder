@@ -1,0 +1,40 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set display = template.fonts.cover.family %}{% set text = template.fonts.body.family %}
+{% set size, lines = fit_text(title | upper, display, 600, (96, 80, 66, 54, 46), 720, 3, 0.01) %}
+{% set line_h = (size * 1.08) | int %}
+{% set last = 196 + (size * 0.95) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, text, 400, 22, 700, 2) if subtitle else [] %}
+{% set bar = "#000000" if mode == "dark" else k.fg %}{% set bar_text = k.fg if mode == "dark" else k.bg0 %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{ k.bg0 }}" /><stop offset="1" stop-color="{{ k.bg1 }}" /></linearGradient>
+    <radialGradient id="spot" cx="78%" cy="48%" r="45%"><stop offset="0" stop-color="{{ k.glow1 }}" stop-opacity="0.46" /><stop offset="0.6" stop-color="{{ k.glow2 }}" stop-opacity="0.08" /><stop offset="1" stop-color="{{ k.bg0 }}" stop-opacity="0" /></radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{ k.bg0 }}" stop-opacity="1" /><stop offset="0.55" stop-color="{{ k.bg0 }}" stop-opacity="0" /></linearGradient>
+    {{ duotone("duo", k.bg0, mix(k.accent, "#ffffff", 0.45)) }}
+  </defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#bg)" />
+{% if photos %}
+  <image x="700" y="56" width="580" height="608" preserveAspectRatio="xMidYMid slice" filter="url(#duo)" xlink:href="{{ photos[0] }}" />
+  <rect x="700" y="56" width="580" height="608" fill="url(#fade)" />
+{% else %}
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#spot)" />
+  <circle cx="1000" cy="350" r="200" fill="none" stroke="{{ k.line }}" stroke-opacity="0.10" stroke-width="1.5" />
+  <g transform="translate(1000, 350) scale(1.45)" opacity="0.92">{{ emblem(book_type, k.fg, k.accent, k.bg1, 2.4) }}</g>
+{% endif %}
+  <rect x="0" y="0" width="1280" height="56" fill="{{ bar }}" fill-opacity="0.9" />
+  <rect x="0" y="664" width="1280" height="56" fill="{{ bar }}" fill-opacity="0.9" />
+{% for i in range(32) %}
+  <rect x="{{ 14 + i * 40 }}" y="20" width="12" height="16" rx="2" fill="{{ bar_text }}" fill-opacity="0.16" />
+{% endfor %}
+  <rect x="80" y="118" width="90" height="8" fill="{{ k.accent }}" />
+  <text x="80" y="168" font-family="{{ text }}" font-size="17" font-weight="700" letter-spacing="5" fill="{{ k.accent }}">{{ kicker }}</text>
+{% for line in lines %}
+  <text x="80" y="{{ 196 + (size * 0.95) | int + loop.index0 * line_h }}" font-family="{{ display }}" font-size="{{ size }}" font-weight="600" letter-spacing="{{ size * 0.01 }}" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="80" y="{{ last + 44 + loop.index0 * 30 }}" font-family="{{ text }}" font-size="22" font-weight="400" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+  <text x="80" y="699" font-family="{{ text }}" font-size="17" font-weight="700" letter-spacing="4" fill="{{ bar_text }}">{{ wrap_text(meta_left, text, 700, 17, 600, 1, 4)[0] }}</text>
+  <text x="1200" y="699" text-anchor="end" font-family="{{ text }}" font-size="16" font-weight="400" letter-spacing="2.5" fill="{{ bar_text }}" fill-opacity="0.75">{{ meta_right }}</text>
+</svg>

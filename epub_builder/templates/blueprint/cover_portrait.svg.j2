@@ -1,0 +1,47 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set f = template.fonts.cover.family %}{% set text = template.fonts.body.family %}
+{% set size, lines = fit_text(title, f, 700, (86, 72, 60, 50, 42), 1020, 4, -0.02) %}
+{% set line_h = (size * 1.2) | int %}
+{% set last = 880 + (size * 0.85) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, text, 400, 28, 1000, 2) if subtitle else [] %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs>
+    <pattern id="minor" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="{{ k.line }}" stroke-opacity="0.07" stroke-width="1" /></pattern>
+    <pattern id="major" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M 200 0 L 0 0 0 200" fill="none" stroke="{{ k.line }}" stroke-opacity="0.14" stroke-width="1.2" /></pattern>
+    {{ duotone("duo", k.bg0, mix(k.accent, "#ffffff", 0.5)) }}
+  </defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="{{ k.bg0 }}" />
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#minor)" />
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#major)" />
+  <rect x="50" y="50" width="1100" height="1500" fill="none" stroke="{{ k.accent }}" stroke-opacity="0.75" stroke-width="2" />
+{% for cx, cy in ((50, 50), (1150, 50), (50, 1550), (1150, 1550)) %}
+  <circle cx="{{ cx }}" cy="{{ cy }}" r="13" fill="{{ k.bg0 }}" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <path d="M {{ cx - 22 }} {{ cy }} H {{ cx + 22 }} M {{ cx }} {{ cy - 22 }} V {{ cy + 22 }}" stroke="{{ k.accent }}" stroke-width="1.5" />
+{% endfor %}
+  <text x="92" y="132" font-family="{{ f }}" font-size="22" font-weight="500" letter-spacing="3" fill="{{ k.accent }}">{{ kicker }}</text>
+{% if photos %}
+  <image x="250" y="260" width="700" height="480" preserveAspectRatio="xMidYMid slice" filter="url(#duo)" xlink:href="{{ photos[0] }}" />
+  <rect x="250" y="260" width="700" height="480" fill="none" stroke="{{ k.accent }}" stroke-width="1.5" stroke-dasharray="10 8" />
+{% else %}
+  <g transform="translate(600, 500) scale(2.2)">{{ emblem(book_type, k.fg, k.accent, k.bg0, 1.5) }}</g>
+{% endif %}
+  <path d="M 360 800 H 840 M 360 786 V 814 M 840 786 V 814" fill="none" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <rect x="{{ 600 - text_width(meta_right, f, 500, 18, 2) / 2 - 14 }}" y="786" width="{{ text_width(meta_right, f, 500, 18, 2) + 28 }}" height="28" fill="{{ k.bg0 }}" />
+  <text x="600" y="807" text-anchor="middle" font-family="{{ f }}" font-size="18" font-weight="500" letter-spacing="2" fill="{{ k.accent }}">{{ meta_right }}</text>
+  <path d="M 990 290 V 710 M 976 290 H 1004 M 976 710 H 1004" fill="none" stroke="{{ k.accent }}" stroke-opacity="0.7" stroke-width="1.5" />
+{% for line in lines %}
+  <text x="90" y="{{ 880 + (size * 0.85) | int + loop.index0 * line_h }}" font-family="{{ f }}" font-size="{{ size }}" font-weight="700" letter-spacing="{{ size * -0.02 }}" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="92" y="{{ last + 58 + loop.index0 * 38 }}" font-family="{{ text }}" font-size="28" font-weight="400" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+  <rect x="90" y="1392" width="1020" height="110" fill="{{ k.bg0 }}" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <path d="M 600 1392 V 1502 M 860 1392 V 1502" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <text x="108" y="1424" font-family="{{ f }}" font-size="14" font-weight="500" letter-spacing="2" fill="{{ k.accent }}">AUTHOR</text>
+  <text x="108" y="1474" font-family="{{ f }}" font-size="24" font-weight="700" fill="{{ k.fg }}">{{ wrap_text(meta_left, f, 700, 24, 470, 1)[0] }}</text>
+  <text x="618" y="1424" font-family="{{ f }}" font-size="14" font-weight="500" letter-spacing="2" fill="{{ k.accent }}">TYPE</text>
+  <text x="618" y="1474" font-family="{{ f }}" font-size="24" font-weight="700" fill="{{ k.fg }}">{{ book_type | upper }}</text>
+  <text x="878" y="1424" font-family="{{ f }}" font-size="14" font-weight="500" letter-spacing="2" fill="{{ k.accent }}">ITEMS / YEAR</text>
+  <text x="878" y="1474" font-family="{{ f }}" font-size="24" font-weight="700" fill="{{ k.fg }}">{{ "%02d" | format(count) }} / {{ year }}</text>
+</svg>

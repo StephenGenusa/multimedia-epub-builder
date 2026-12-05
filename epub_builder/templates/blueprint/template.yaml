@@ -1,0 +1,14 @@
+label: Blueprint
+description: Technical. Monospaced headings, a drawing grid, dashed rules and a title block on the cover.
+default_palette: ocean
+default_mode: dark
+fonts:
+  cover: {family: JetBrains Mono, weight: 700}
+  display: {family: JetBrains Mono, weight: 700}
+  body: {family: Inter, weight: 400}
+  mono: {family: JetBrains Mono, weight: 500}
+embed:
+  - {family: JetBrains Mono, weight: 500}
+  - {family: JetBrains Mono, weight: 700}
+  - {family: Inter, weight: 400}
+  - {family: Inter, weight: 700}

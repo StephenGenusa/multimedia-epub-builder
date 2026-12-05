@@ -1,0 +1,13 @@
+label: Swiss
+description: Modernist. A strict grid, heavy grotesque headings, flat colour blocks and no ornament.
+default_palette: ember
+default_mode: light
+fonts:
+  cover: {family: Inter, weight: 800}
+  display: {family: Inter, weight: 800}
+  body: {family: Inter, weight: 400}
+  mono: {generic: monospace}
+embed:
+  - {family: Inter, weight: 400}
+  - {family: Inter, weight: 700}
+  - {family: Inter, weight: 800}

@@ -1,0 +1,28 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set f = template.fonts.cover.family %}
+{% set size, lines = fit_text(title | upper, f, 400, (50, 42, 36, 30), 500, 4, 0.12) %}
+{% set line_h = (size * 1.3) | int %}
+{% set last = 210 + (size * 0.9) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, f, 300, 22, 500, 2) if subtitle else [] %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs><clipPath id="photoClip"><rect x="104" y="114" width="492" height="492" /></clipPath></defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="{{ k.bg0 }}" />
+  <rect x="80" y="90" width="540" height="540" fill="{{ k.card_fill }}" stroke="{{ k.line }}" stroke-opacity="0.28" stroke-width="1.5" />
+{% if photos %}
+  <image x="104" y="114" width="492" height="492" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" xlink:href="{{ photos[0] }}" />
+{% else %}
+  <rect x="104" y="114" width="492" height="492" fill="none" stroke="{{ k.line }}" stroke-opacity="0.14" stroke-width="1" />
+  <g transform="translate(350, 360) scale(1.5)">{{ emblem(book_type, k.fg, k.accent, k.card_fill, 1.6) }}</g>
+{% endif %}
+  <text x="700" y="140" font-family="{{ f }}" font-size="15" font-weight="400" letter-spacing="5" fill="{{ k.muted }}">{{ kicker }}</text>
+  <line x1="700" y1="174" x2="770" y2="174" stroke="{{ k.accent }}" stroke-width="2" />
+{% for line in lines %}
+  <text x="700" y="{{ 210 + (size * 0.9) | int + loop.index0 * line_h }}" font-family="{{ f }}" font-size="{{ size }}" font-weight="400" letter-spacing="{{ size * 0.12 }}" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="700" y="{{ last + 44 + loop.index0 * 30 }}" font-family="{{ f }}" font-size="22" font-weight="300" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+  <text x="700" y="626" font-family="{{ f }}" font-size="17" font-weight="400" letter-spacing="6" fill="{{ k.fg }}">{{ wrap_text(meta_left, f, 400, 17, 320, 1, 6)[0] }}</text>
+  <text x="1200" y="626" text-anchor="end" font-family="{{ f }}" font-size="14" font-weight="400" letter-spacing="4" fill="{{ k.muted }}">{{ meta_right }}</text>
+</svg>

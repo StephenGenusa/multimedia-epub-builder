@@ -1,0 +1,12 @@
+label: Gallery
+description: Museum catalogue. Generous white space, light geometric type, thin frames; the picture comes first.
+default_palette: slate
+default_mode: light
+fonts:
+  cover: {family: Jost, weight: 400}
+  display: {family: Jost, weight: 500}
+  body: {family: Jost, weight: 300}
+  mono: {generic: monospace}
+embed:
+  - {family: Jost, weight: 300}
+  - {family: Jost, weight: 500}

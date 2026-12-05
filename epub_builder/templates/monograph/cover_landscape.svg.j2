@@ -1,0 +1,31 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set f = template.fonts.cover.family %}
+{% set size, lines = fit_text(title, f, 500, (76, 64, 54, 46), 1000, 2) %}
+{% set line_h = (size * 1.12) | int %}
+{% set last = 190 + (size * 0.85) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, f, 400, 28, 900, 1, 0, true) if subtitle else [] %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs><clipPath id="photoClip"><rect x="500" y="420" width="280" height="160" /></clipPath></defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="{{ k.bg0 }}" />
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="{{ k.line }}" stroke-opacity="0.55" stroke-width="2" />
+  <rect x="48" y="48" width="1184" height="624" fill="none" stroke="{{ k.line }}" stroke-opacity="0.35" stroke-width="1" />
+  <text x="640" y="124" text-anchor="middle" font-family="{{ f }}" font-size="19" font-weight="600" letter-spacing="6" fill="{{ k.muted }}">{{ kicker }}</text>
+  <line x1="540" y1="154" x2="620" y2="154" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <rect x="634" y="148" width="12" height="12" transform="rotate(45 640 154)" fill="{{ k.accent }}" />
+  <line x1="660" y1="154" x2="740" y2="154" stroke="{{ k.accent }}" stroke-width="1.5" />
+{% for line in lines %}
+  <text x="640" y="{{ 190 + (size * 0.85) | int + loop.index0 * line_h }}" text-anchor="middle" font-family="{{ f }}" font-size="{{ size }}" font-weight="500" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="640" y="{{ last + 50 }}" text-anchor="middle" font-family="{{ f }}" font-size="28" font-style="italic" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+{% if photos %}
+  <image x="500" y="420" width="280" height="160" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" xlink:href="{{ photos[0] }}" />
+  <rect x="494" y="414" width="292" height="172" fill="none" stroke="{{ k.line }}" stroke-opacity="0.5" stroke-width="1" />
+{% else %}
+  <g transform="translate(640, 500) scale(0.62)" opacity="0.85">{{ emblem(book_type, k.fg, k.accent, k.bg0, 3.4) }}</g>
+{% endif %}
+  <text x="640" y="634" text-anchor="middle" font-family="{{ f }}" font-size="22" font-weight="600" letter-spacing="6" fill="{{ k.fg }}">{{ wrap_text(meta_left, f, 600, 22, 560, 1, 6)[0] }}</text>
+  <text x="1196" y="634" text-anchor="end" font-family="{{ f }}" font-size="17" letter-spacing="3" fill="{{ k.muted }}">{{ meta_right }}</text>
+</svg>

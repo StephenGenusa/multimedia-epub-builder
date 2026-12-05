@@ -1,0 +1,16 @@
+{% include "_base/" ~ layout ~ ".css.j2" %}
+/* Gallery: quiet, centred captions in spaced capitals; frames are hairlines, not cards */
+html, body { font-family: {{ font.body }}; font-weight: 300; }
+.cover-title, .section-title, .toc-heading, .media-title, .doc-page h1, .doc-page h2, .doc-page h3, .doc-page h4 { font-family: {{ font.display }}; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; }
+.doc-page h1, .toc-heading { text-align: center; border-bottom: 1px solid {{ c.border }}; }
+.media-meta, .media-title, .media-specs, .media-description, .media-section-kicker { text-align: center; }
+.media-title { white-space: normal; }
+.section-kicker, .media-section-kicker, .toc-section-heading, .cover-author { letter-spacing: 0.24em; }
+.toc-grid-cell { background-color: {{ c.bg }}; border: 1px solid {{ c.border }}; border-radius: 0; text-align: center; }
+.toc-card-thumb, .toc-list-thumb, .toc-placeholder, .toc-placeholder-sm, .audio-card, .audio-art, .media-fallback, .doc-page pre { border-radius: 0; }
+.toc-card-title, .toc-list-title { font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; }
+.toc-index, .media-counter { font-weight: 300; }
+.audio-card { background-color: {{ c.bg }}; }
+.doc-page blockquote { border-left: 1px solid {{ c.fg }}; }
+.doc-page strong, .doc-page b { font-weight: 500; }
+.page-nav a { color: {{ c.fg }}; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; }

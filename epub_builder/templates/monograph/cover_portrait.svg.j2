@@ -1,0 +1,32 @@
+{% from "_shared/emblems.svg.j2" import emblem, duotone %}
+{% set f = template.fonts.cover.family %}
+{% set size, lines = fit_text(title, f, 500, (112, 96, 82, 70, 58), 900, 4) %}
+{% set line_h = (size * 1.12) | int %}
+{% set last = 390 + (size * 0.85) | int + (lines | length - 1) * line_h %}
+{% set sub = wrap_text(subtitle, f, 400, 38, 860, 2, 0, true) if subtitle else [] %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs><clipPath id="photoClip"><rect x="360" y="1020" width="480" height="330" /></clipPath></defs>
+  <rect width="{{ w }}" height="{{ h }}" fill="{{ k.bg0 }}" />
+  <rect x="60" y="60" width="1080" height="1480" fill="none" stroke="{{ k.line }}" stroke-opacity="0.55" stroke-width="2.5" />
+  <rect x="78" y="78" width="1044" height="1444" fill="none" stroke="{{ k.line }}" stroke-opacity="0.35" stroke-width="1" />
+  <text x="600" y="250" text-anchor="middle" font-family="{{ f }}" font-size="26" font-weight="600" letter-spacing="8" fill="{{ k.muted }}">{{ kicker }}</text>
+  <line x1="470" y1="300" x2="572" y2="300" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <rect x="592" y="292" width="16" height="16" transform="rotate(45 600 300)" fill="{{ k.accent }}" />
+  <line x1="628" y1="300" x2="730" y2="300" stroke="{{ k.accent }}" stroke-width="1.5" />
+{% for line in lines %}
+  <text x="600" y="{{ 390 + (size * 0.85) | int + loop.index0 * line_h }}" text-anchor="middle" font-family="{{ f }}" font-size="{{ size }}" font-weight="500" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub %}
+  <text x="600" y="{{ last + 84 + loop.index0 * 48 }}" text-anchor="middle" font-family="{{ f }}" font-size="38" font-style="italic" font-weight="400" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+{% if photos %}
+  <image x="360" y="1020" width="480" height="330" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" xlink:href="{{ photos[0] }}" />
+  <rect x="352" y="1012" width="496" height="346" fill="none" stroke="{{ k.line }}" stroke-opacity="0.5" stroke-width="1" />
+{% else %}
+  <g transform="translate(600, 1185) scale(1.05)" opacity="0.85">{{ emblem(book_type, k.fg, k.accent, k.bg0, 2.4) }}</g>
+{% endif %}
+  <line x1="540" y1="1392" x2="660" y2="1392" stroke="{{ k.accent }}" stroke-width="1.5" />
+  <text x="600" y="1446" text-anchor="middle" font-family="{{ f }}" font-size="30" font-weight="600" letter-spacing="7" fill="{{ k.fg }}">{{ wrap_text(meta_left, f, 600, 30, 880, 1, 7)[0] }}</text>
+  <text x="600" y="1490" text-anchor="middle" font-family="{{ f }}" font-size="21" font-weight="400" letter-spacing="4" fill="{{ k.muted }}">{{ meta_right }}</text>
+</svg>

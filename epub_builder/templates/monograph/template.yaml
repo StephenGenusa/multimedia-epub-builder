@@ -1,0 +1,13 @@
+label: Monograph
+description: Literary. Garamond throughout, justified text with indented paragraphs, a centred framed cover.
+default_palette: editorial
+default_mode: light
+fonts:
+  cover: {family: EB Garamond, weight: 500}
+  display: {family: EB Garamond, weight: 600}
+  body: {family: EB Garamond, weight: 400}
+  mono: {generic: monospace}
+embed:
+  - {family: EB Garamond, weight: 400}
+  - {family: EB Garamond, weight: 400, italic: true}
+  - {family: EB Garamond, weight: 600}

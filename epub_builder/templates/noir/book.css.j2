@@ -1,0 +1,12 @@
+{% include "_base/" ~ layout ~ ".css.j2" %}
+/* Noir: condensed capitals for every heading, hard edges, accent rules */
+.cover-title, .section-title, .toc-heading, .media-title, .doc-page h1, .doc-page h2, .doc-page h3, .doc-page h4 { font-family: {{ font.display }}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.toc-card-title, .toc-list-title { font-family: {{ font.display }}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.toc-heading { border-bottom: 3px solid {{ c.accent }}; }
+.doc-page h1 { border-bottom: 3px solid {{ c.accent }}; }
+.section-kicker, .media-section-kicker, .toc-section-heading { color: {{ c.accent }}; letter-spacing: 0.22em; }
+.toc-grid-cell, .toc-card-thumb, .toc-list-thumb, .toc-placeholder, .toc-placeholder-sm, .audio-card, .audio-art, .media-fallback, .doc-page pre { border-radius: 0; }
+.toc-index, .media-counter { color: {{ c.accent }}; }
+.page-nav { border-top: 1px solid {{ c.accent }}; }
+.page-nav a { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+.doc-page blockquote { border-left: 3px solid {{ c.accent }}; font-style: italic; }

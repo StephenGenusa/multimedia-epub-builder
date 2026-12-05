@@ -1,0 +1,13 @@
+label: Noir
+description: Cinematic. Dark pages, condensed capitals, letterbox bars and a spotlight on the cover.
+default_palette: gold
+default_mode: dark
+fonts:
+  cover: {family: Oswald, weight: 600}
+  display: {family: Oswald, weight: 600}
+  body: {family: Inter, weight: 400}
+  mono: {generic: monospace}
+embed:
+  - {family: Oswald, weight: 600}
+  - {family: Inter, weight: 400}
+  - {family: Inter, weight: 700}

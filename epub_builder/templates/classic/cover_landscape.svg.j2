@@ -1,0 +1,65 @@
+{% set family = template.fonts.cover.family %}
+{% set stack = family ~ ", Roboto, Liberation Sans, DejaVu Sans, sans-serif" %}
+{% set title_size, title_lines = fit_text(title, family, 700, (64, 52, 42), 720, 3, -0.02) %}
+{% set line_h = (title_size * 1.18) | int %}
+{% set title_y = 290 - (title_lines | length - 1) * (title_size * 0.45) | int %}
+{% set sub_lines = wrap_text(subtitle, family, 400, 22, 700, 2) if subtitle else [] %}
+{% set sub_y = title_y + (title_lines | length - 1) * line_h + 52 %}
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{{ w }}" height="{{ h }}" viewBox="0 0 {{ w }} {{ h }}">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{{ k.bg0 }}" />
+      <stop offset="100%" stop-color="{{ k.bg1 }}" />
+    </linearGradient>
+    <radialGradient id="orb1" cx="82%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="{{ k.glow1 }}" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="{{ k.glow3 }}" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="{{ k.bg0 }}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb2" cx="22%" cy="88%" r="45%">
+      <stop offset="0%" stop-color="{{ k.glow2 }}" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="{{ k.bg0 }}" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{{ k.accent }}" />
+      <stop offset="100%" stop-color="{{ k.accent2 }}" />
+    </linearGradient>
+    <clipPath id="photoClip"><rect x="-175" y="-175" width="350" height="350" rx="16" /></clipPath>
+  </defs>
+
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#bgGrad)" />
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#orb1)" />
+  <rect width="{{ w }}" height="{{ h }}" fill="url(#orb2)" />
+
+  <rect x="40" y="40" width="{{ w - 80 }}" height="{{ h - 80 }}" rx="12" fill="none"
+        stroke="{{ k.line }}" stroke-opacity="{{ k.line_op }}" stroke-width="1.5" />
+  <path d="M 64 92 L 64 64 L 92 64 M 1188 64 L 1216 64 L 1216 92 M 64 628 L 64 656 L 92 656 M 1188 656 L 1216 656 L 1216 628"
+        fill="none" stroke="{{ k.accent }}" stroke-opacity="0.55" stroke-width="2" />
+
+{% if photos %}
+  <g transform="translate(1015, 355)">
+    <image x="-175" y="-175" width="350" height="350" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)" xlink:href="{{ photos[0] }}" />
+    <rect x="-175" y="-175" width="350" height="350" rx="16" fill="none" stroke="{{ k.line }}" stroke-opacity="0.22" stroke-width="1.5" />
+  </g>
+{% else %}
+{% include "classic/landscape_" ~ emblem_type ~ ".svg.j2" %}
+{% endif %}
+
+  <rect x="96" y="102" width="44" height="4" rx="2" fill="url(#accentBar)" />
+  <text x="154" y="110" font-family="{{ stack }}" font-size="16" font-weight="700"
+        letter-spacing="4.5" fill="{{ k.muted }}">{{ kicker }}</text>
+
+{% for line in title_lines %}
+  <text x="96" y="{{ title_y + loop.index0 * line_h }}" font-family="{{ stack }}" font-size="{{ title_size }}" font-weight="700" letter-spacing="-1.2" fill="{{ k.fg }}">{{ line }}</text>
+{% endfor %}
+{% for line in sub_lines %}
+  <text x="96" y="{{ sub_y + loop.index0 * 32 }}" font-family="{{ stack }}" font-size="22" font-weight="400" fill="{{ k.muted }}">{{ line }}</text>
+{% endfor %}
+
+  <line x1="96" y1="604" x2="1184" y2="604" stroke="{{ k.line }}" stroke-opacity="{{ k.line_op }}" stroke-width="1" />
+  <text x="96" y="642" font-family="{{ stack }}" font-size="17" font-weight="700"
+        letter-spacing="3.5" fill="{{ k.fg }}" fill-opacity="0.85">{{ wrap_text(meta_left, family, 700, 17, 520, 1, 3.5)[0] }}</text>
+  <text x="1184" y="642" text-anchor="end" font-family="{{ stack }}" font-size="16" font-weight="400"
+        letter-spacing="2.8" fill="{{ k.muted }}">{{ meta_right }}</text>
+</svg>

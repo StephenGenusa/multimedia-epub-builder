@@ -1,0 +1,40 @@
+{# Line-art emblems for each book type, drawn around (0,0) within roughly +/-100 units.
+   stroke: line colour; accent: highlight colour; bg: colour behind the emblem (for knock-outs);
+   sw: stroke width. Scale and place with a <g transform>. #}
+{% macro emblem(kind, stroke, accent, bg, sw=4) %}
+{% if kind == "audio" %}
+{% for bh in (44, 96, 150, 110, 184, 124, 72) %}
+<line x1="{{ -78 + loop.index0 * 26 }}" y1="{{ -bh / 2 }}" x2="{{ -78 + loop.index0 * 26 }}" y2="{{ bh / 2 }}" stroke="{{ accent if 2 <= loop.index0 <= 4 else stroke }}" stroke-width="{{ sw * 2.5 }}" stroke-linecap="round" />
+{% endfor %}
+{% elif kind == "image" %}
+<rect x="-96" y="-70" width="192" height="140" fill="none" stroke="{{ stroke }}" stroke-width="{{ sw }}" />
+<circle cx="-46" cy="-26" r="17" fill="{{ accent }}" />
+<polyline points="-96,52 -30,-12 14,30 46,2 96,52" fill="none" stroke="{{ stroke }}" stroke-width="{{ sw }}" stroke-linejoin="round" />
+{% elif kind == "text" %}
+<line x1="-90" y1="-66" x2="-10" y2="-66" stroke="{{ accent }}" stroke-width="{{ sw * 2.5 }}" stroke-linecap="round" />
+{% for x2 in (90, 70, 84, 40, 90, 58) %}
+<line x1="-90" y1="{{ -30 + loop.index0 * 20 }}" x2="{{ x2 }}" y2="{{ -30 + loop.index0 * 20 }}" stroke="{{ stroke }}" stroke-width="{{ sw }}" stroke-linecap="round" />
+{% endfor %}
+{% elif kind == "mixed" %}
+<rect x="-100" y="-78" width="132" height="100" fill="none" stroke="{{ stroke }}" stroke-width="{{ sw }}" />
+<polyline points="-100,6 -62,-30 -36,-6 -12,-28 32,6" fill="none" stroke="{{ stroke }}" stroke-width="{{ sw }}" stroke-linejoin="round" />
+<circle cx="42" cy="28" r="58" fill="{{ bg }}" stroke="{{ stroke }}" stroke-width="{{ sw }}" />
+<polygon points="26,2 72,28 26,54" fill="{{ accent }}" />
+{% else %}
+<circle r="92" fill="none" stroke="{{ stroke }}" stroke-width="{{ sw }}" />
+<polygon points="-26,-44 50,0 -26,44" fill="{{ accent }}" />
+{% endif %}
+{% endmacro %}
+
+{# Duotone filter: greyscale the photo, then map shadows to `dark` and highlights to `light`. #}
+{% macro duotone(id, dark, light) %}
+{% set d = rgb(dark) %}{% set l = rgb(light) %}
+<filter id="{{ id }}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+  <feColorMatrix type="saturate" values="0" />
+  <feComponentTransfer>
+    <feFuncR type="table" tableValues="{{ d[0] }} {{ l[0] }}" />
+    <feFuncG type="table" tableValues="{{ d[1] }} {{ l[1] }}" />
+    <feFuncB type="table" tableValues="{{ d[2] }} {{ l[2] }}" />
+  </feComponentTransfer>
+</filter>
+{% endmacro %}
